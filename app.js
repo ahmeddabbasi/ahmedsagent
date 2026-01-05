@@ -81,7 +81,7 @@ class SalesAgentApp {
     }
 
     init() {
-        console.log('🚀 Initializing SalesAgentApp...');
+        console.log(' Initializing SalesAgentApp...');
         this.setupEventListeners();
         this.initializeClientVAD();
         this.showLogin();
@@ -91,11 +91,11 @@ class SalesAgentApp {
 
     async initializeClientVAD() {
         try {
-            console.log('🎤 Initializing Silero VAD for zero-latency barge-in...');
+            console.log(' Initializing Silero VAD for zero-latency barge-in...');
             
             // Check if SileroVADClient is available
             if (typeof SileroVADClient === 'undefined') {
-                console.warn('⚠️ SileroVADClient not available, using fallback energy VAD');
+                console.warn(' SileroVADClient not available, using fallback energy VAD');
                 return;
             }
             
@@ -110,11 +110,11 @@ class SalesAgentApp {
             // Set up VAD callbacks for immediate interruption
             this.clientVAD.setCallbacks({
                 onSpeechStart: (speechProb) => {
-                    console.log(`🗣️ VAD: Speech started (prob: ${speechProb.toFixed(3)})`);
+                    console.log(` VAD: Speech started (prob: ${speechProb.toFixed(3)})`);
                     this.handleVADSpeechStart(speechProb);
                 },
                 onSpeechEnd: (speechProb) => {
-                    console.log(`🤐 VAD: Speech ended (prob: ${speechProb.toFixed(3)})`);
+                    console.log(` VAD: Speech ended (prob: ${speechProb.toFixed(3)})`);
                     this.handleVADSpeechEnd(speechProb);
                 },
                 onVADUpdate: (speechProb, isSpeaking) => {
@@ -131,17 +131,17 @@ class SalesAgentApp {
                         
                         // Prevent rapid fire interrupts - increased delay
                         if (currentTime - this.lastInterruptTime < 2000) {  // Increased from 1s to 2s
-                            console.log(`⏰ Ignoring rapid interrupt (${currentTime - this.lastInterruptTime}ms since last)`);
+                            console.log(` Ignoring rapid interrupt (${currentTime - this.lastInterruptTime}ms since last)`);
                             return;
                         }
                         
                         // Additional check: Only interrupt if speech confidence is very high (likely direct conversation)  
                         if (speechProb < this.vadConfig.interruptThreshold) {
-                            console.log(`🤔 Speech confidence too low for interruption: ${speechProb.toFixed(3)} < ${this.vadConfig.interruptThreshold}`);
+                            console.log(` Speech confidence too low for interruption: ${speechProb.toFixed(3)} < ${this.vadConfig.interruptThreshold}`);
                             return;
                         }
                         
-                        console.log(`🛑 IMMEDIATE INTERRUPT! Speech prob: ${speechProb.toFixed(3)}, stopping AI...`);
+                        console.log(` IMMEDIATE INTERRUPT! Speech prob: ${speechProb.toFixed(3)}, stopping AI...`);
                         this.lastInterruptTime = currentTime;
                         this.userHasSpoken = false; // Reset user speech flag
                         
@@ -160,7 +160,7 @@ class SalesAgentApp {
                         
                         // STEP 3: Start false positive detection timer
                         this.startFalsePositiveTimer();
-                        console.log("📤 Sent immediate interrupt signal to server");
+                        console.log(" Sent immediate interrupt signal to server");
                     }
                     
                     // Update VAD status display
@@ -176,14 +176,14 @@ class SalesAgentApp {
             await this.clientVAD.initialize();
             this.vadEnabled = true;
             
-            console.log('✅ Silero VAD initialized successfully!');
+            console.log(' Silero VAD initialized successfully!');
             
             // Configure audio worklet processor with updated thresholds
             this.updateWorkletVADConfig();
             
         } catch (error) {
-            console.warn('⚠️ Failed to initialize Silero VAD:', error);
-            console.log('📶 Falling back to server-side VAD');
+            console.warn(' Failed to initialize Silero VAD:', error);
+            console.log(' Falling back to server-side VAD');
             this.vadEnabled = false;
         }
     }
@@ -201,7 +201,7 @@ class SalesAgentApp {
                     minSilenceDurationMs: this.vadConfig.minSilenceMs
                 }
             });
-            console.log('🔧 Updated worklet VAD config:', this.vadConfig);
+            console.log('Updated worklet VAD config:', this.vadConfig);
         }
     }
 
@@ -229,7 +229,7 @@ class SalesAgentApp {
         this.serverVADBuffer = [];
         this.speechStartTime = 0;
         this.serverSpeechStartTime = 0;
-        console.log('🔄 Speech detection buffers reset');
+        console.log(' Speech detection buffers reset');
     }
 
     /**
@@ -239,7 +239,7 @@ class SalesAgentApp {
         // REMOVED: Complex validation logic for immediate interrupts
         this.lastInterruptSource = interruptSource;
         this.lastInterruptWasValid = true;
-        console.log('✅ Interrupt accepted immediately - no validation delay');
+        console.log(' Interrupt accepted immediately - no validation delay');
     }
 
     /**
@@ -255,7 +255,7 @@ class SalesAgentApp {
      */
     requestSpeechResume() {
         if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-            console.log('🔄 Requesting speech resume after false positive');
+            console.log(' Requesting speech resume after false positive');
             this.ws.send(JSON.stringify({ type: 'resume_speech' }));
         }
     }
@@ -272,7 +272,7 @@ class SalesAgentApp {
         // Set timer to detect false positive
         this.falsePositiveTimer = setTimeout(() => {
             if (!this.userHasSpoken && this.lastInterruptWasValid) {
-                console.log('🤖 False positive detected - auto-resuming');
+                console.log(' False positive detected - auto-resuming');
                 this.requestSpeechResume();
             }
         }, 2000); // 2 second detection window
@@ -349,18 +349,18 @@ class SalesAgentApp {
                 this.currentUser = username;
                 this.isLoggedIn = true;
                 
-                console.log('✅ Login successful - showing main app');
+                console.log(' Login successful - showing main app');
                 this.showMainApp(); 
                 
                 // Auto-start flow: Connect WebSocket and wait for customer data
-                console.log('🤖 Starting automatic flow - connecting WebSocket...');
+                console.log(' Starting automatic flow - connecting WebSocket...');
                 this.autoStartFlow = true; // Enable auto-start flow
                 setTimeout(async () => {
                     try {
                         await this.connectWebSocket();
-                        console.log('✅ WebSocket connected, waiting for customer data...');
+                        console.log(' WebSocket connected, waiting for customer data...');
                     } catch (error) {
-                        console.error('❌ WebSocket connection failed:', error.message);
+                        console.error(' WebSocket connection failed:', error.message);
                         this.autoStartFlow = false; // Reset flag on error
                     }
                 }, 500);  // Small delay to ensure UI is ready
@@ -488,7 +488,7 @@ class SalesAgentApp {
             }
             break;
         }
-        console.warn('❌ Failed to send WebSocket message after', maxRetries, 'attempts:', message.type);
+        console.warn(' Failed to send WebSocket message after', maxRetries, 'attempts:', message.type);
         return false;
     }
 
@@ -504,12 +504,12 @@ class SalesAgentApp {
 
         switch (message.type) {
             case 'connection_ready':
-                console.log('✅ WebSocket connection ready:', message.message);
+                console.log(' WebSocket connection ready:', message.message);
                 this.updateCallStatus('Ready to start calls', 'waiting');
                 
                 // If in auto-start flow, fetch customer data
                 if (this.autoStartFlow) {
-                    console.log('🔍 Auto-start flow: Fetching customer data...');
+                    console.log(' Auto-start flow: Fetching customer data...');
                     // Use safe send with retry to ensure message is delivered
                     this.sendWebSocketMessageAsync({
                         type: 'start_call'
@@ -538,7 +538,7 @@ class SalesAgentApp {
                 break;
             case 'simple_greeting':
                 // Handle periodic "hi" greetings - don't add to chat history
-                console.log('👋 Received simple greeting:', message.text);
+                console.log(' Received simple greeting:', message.text);
                 if (message.audio) {
                     console.log('Playing simple greeting audio');
                     this.playAudio(message.audio, message.sample_rate);
@@ -619,12 +619,12 @@ class SalesAgentApp {
                         this.stopAudioPlayback();
                         
                         // REMOVED: Validation delay for immediate interrupts
-                        console.log('✅ Server VAD interrupt accepted immediately');
+                        console.log('Server VAD interrupt accepted immediately');
                     }
                 }
                 break;
             case 'stop_audio':
-                console.log('🛑 Server signaled to stop audio. Halting playback.', {
+                console.log(' Server signaled to stop audio. Halting playback.', {
                     immediate: message.immediate,
                     force_stop: message.force_stop,
                     force: message.force,
@@ -639,7 +639,7 @@ class SalesAgentApp {
                 }
                 break;
             case 'clear_audio_buffers':
-                console.log('🧹 Server signaled to clear all audio buffers. Deep cleaning...', {
+                console.log(' Server signaled to clear all audio buffers. Deep cleaning...', {
                     force: message.force
                 });
                 
@@ -699,7 +699,7 @@ class SalesAgentApp {
                 // Ensure call is marked as inactive
                 this.isCallActive = false;
                 // Show a system message about the auto-refresh
-                this.addMessage('System', '⏰ Session automatically refreshed due to 20 seconds of inactivity. Ready for next call!', 'system');
+                this.addMessage('System', ' Session automatically refreshed due to 20 seconds of inactivity. Ready for next call!', 'system');
                 // Reset session info display
                 this.resetSessionInfoDisplay();
                 // Request updated session info after refresh
@@ -714,23 +714,23 @@ class SalesAgentApp {
                 this.showError(message.message);
                 break;
             case 'script_updated':
-                console.log('✅ Conversation script updated on backend:', message.message);
+                console.log(' Conversation script updated on backend:', message.message);
                 break;
             case 'calling_index_assigned':
-                console.log('✅ Calling index assigned:', message.index);
+                console.log(' Calling index assigned:', message.index);
                 this.currentCustomerIndex = message.index;
                 this.updateCallStatus(`Customer #${message.index}`, 'calling');
                 
                 // If in auto-start flow, automatically start the call
                 if (this.autoStartFlow) {
-                    console.log('🤖 Auto-start flow: Customer data loaded, starting call...');
+                    console.log(' Auto-start flow: Customer data loaded, starting call...');
                     this.autoStartFlow = false; // Reset flag
                     setTimeout(async () => {
                         try {
                             await this.startCall();
-                            console.log('✅ First call started automatically after customer data loaded');
+                            console.log(' First call started automatically after customer data loaded');
                         } catch (error) {
-                            console.error('❌ Auto-start failed after customer data:', error.message);
+                            console.error(' Auto-start failed after customer data:', error.message);
                         }
                     }, 500); // Small delay to ensure UI is updated
                 }
@@ -764,28 +764,28 @@ class SalesAgentApp {
                 })();
                 break;
             case 'no_calling_index':
-                console.log('⚠️ No calling index found');
-                this.updateCallStatus('❌ No customer with "calling" status found', 'error');
+                console.log(' No calling index found');
+                this.updateCallStatus(' No customer with "calling" status found', 'error');
                 this.addMessage('System', message.message, 'system');
                 // Reset auto-start flow if no customer data available
                 if (this.autoStartFlow) {
-                    console.log('❌ Auto-start flow cancelled: No customer data available');
+                    console.log(' Auto-start flow cancelled: No customer data available');
                     this.autoStartFlow = false;
                 }
                 break;
             case 'all_customers_completed':
-                console.log('✅ All customers completed');
-                this.updateCallStatus('✅ All customers completed', 'success');
+                console.log(' All customers completed');
+                this.updateCallStatus(' All customers completed', 'success');
                 this.addMessage('System', 'All customers have been processed.', 'system');
                 break;
             case 'auto_refresh_customer_progressed':
-                console.log('🔄 Auto-refresh progressed to next customer');
+                console.log(' Auto-refresh progressed to next customer');
                 if (message.customer_index) {
                     this.updateCallStatus(`Moving to customer ${message.customer_index}...`, 'info');
                 }
                 break;
             case 'auto_start_first_call':
-                console.log('🚀 Auto-starting first call');
+                console.log(' Auto-starting first call');
                 this.updateCallStatus('Auto-starting call...', 'info');
                 // Trigger the start call button programmatically
                 if (message.customer_index) {
@@ -793,35 +793,35 @@ class SalesAgentApp {
                 }
                 break;
             case 'next_customer_activated':
-                console.log('➡️ Next customer activated');
+                console.log(' Next customer activated');
                 if (message.customer_index) {
                     this.updateCallStatus(`Next customer ${message.customer_index} activated`, 'info');
                 }
                 break;
             case 'next_customer_ready':
-                console.log('✅ Next customer ready');
+                console.log(' Next customer ready');
                 if (message.customer_index) {
                     this.updateCallStatus(`Customer ${message.customer_index} ready`, 'success');
                 }
                 break;
             case 'session_status':
-                console.log('📊 Session status update:', message);
+                console.log(' Session status update:', message);
                 if (message.status) {
                     this.updateCallStatus(message.status, 'info');
                 }
                 break;
             case 'session_timer_started':
-                console.log('⏱️ Session timer started');
+                console.log(' Session timer started');
                 break;
             case 'sheet_monitor_debug':
                 // Debug message from backend sheet monitoring
-                console.log('🔍 Sheet Monitor:', message);
+                console.log(' Sheet Monitor:', message);
                 break;
             case 'status_updated':
-                console.log('📝 Status updated in sheet');
+                console.log(' Status updated in sheet');
                 break;
             case 'stt_status':
-                console.log('🎤 STT status:', message.status);
+                console.log(' STT status:', message.status);
                 break;
             case 'call_ended':
                 // Show "Call Ended" modal during processing
@@ -839,7 +839,7 @@ class SalesAgentApp {
                 this.resetSessionInfoDisplay();
                 break;
             case 'script_updated':
-                console.log('✅ Conversation script updated successfully');
+                console.log(' Conversation script updated successfully');
                 break;
         }
     }
@@ -899,7 +899,7 @@ class SalesAgentApp {
                 if (type === 'audioData') {
                     // Handle audio data for streaming to server
                     const pcm16Buffer = data;
-                    console.log(`📊 Audio chunk received: ${pcm16Buffer.length} bytes`);
+                    console.log(` Audio chunk received: ${pcm16Buffer.length} bytes`);
                     
                     // Real-time mode: send each chunk immediately for lowest latency
                     if (this.realTimeMode) {
@@ -953,7 +953,7 @@ class SalesAgentApp {
                         await this.clientVAD.processAudio(float32Array);
                         
                     } catch (error) {
-                        console.warn('⚠️ Client VAD processing error:', error);
+                        console.warn(' Client VAD processing error:', error);
                     }
                 }
             };
@@ -1017,7 +1017,7 @@ class SalesAgentApp {
         if (this.audioContext && this.audioContext.state !== 'closed') {
             try {
                 await this.audioContext.close();
-                console.log('✅ Closed audioContext');
+                console.log(' Closed audioContext');
             } catch (e) {
                 console.error("Error closing audioContext:", e);
             }
@@ -1028,7 +1028,7 @@ class SalesAgentApp {
         if (this.webAudioContext && this.webAudioContext.state !== 'closed') {
             try {
                 await this.webAudioContext.close();
-                console.log('✅ Closed webAudioContext');
+                console.log(' Closed webAudioContext');
             } catch (e) {
                 console.error("Error closing webAudioContext:", e);
             }
@@ -1046,10 +1046,10 @@ class SalesAgentApp {
                 // Check if VAD has a destroy method, otherwise just reset
                 if (typeof this.clientVAD.destroy === 'function') {
                     await this.clientVAD.destroy();
-                    console.log('✅ Destroyed VAD client');
+                    console.log(' Destroyed VAD client');
                 } else {
                     this.clientVAD.reset();
-                    console.log('✅ Reset VAD client (no destroy method)');
+                    console.log(' Reset VAD client (no destroy method)');
                 }
             } catch (e) {
                 console.error("Error destroying VAD client:", e);
@@ -1066,7 +1066,7 @@ class SalesAgentApp {
         this.lastVadState = null;
         
         this.updateMicButton();
-        console.log('✅ All audio resources cleaned up');
+        console.log(' All audio resources cleaned up');
     }
 
     async cleanupCallResources() {
@@ -1092,7 +1092,7 @@ class SalesAgentApp {
         // Check if we've sent this exact audio chunk recently (e.g., within the last 500ms)
         const now = Date.now();
         if (this.recentAudioHashes.has(audioHash) && (now - this.recentAudioHashes.get(audioHash) < 500)) {
-            console.warn('🔄 Duplicate audio chunk detected and ignored.');
+            console.warn(' Duplicate audio chunk detected and ignored.');
             return;
         }
         
@@ -1317,7 +1317,7 @@ class SalesAgentApp {
     }
 
     stopAudioPlayback() {
-        console.log('🛑 STOP: Halting audio playback');
+        console.log(' STOP: Halting audio playback');
         
         // Standard audio stopping
         this.audioQueue = [];
@@ -1352,7 +1352,7 @@ class SalesAgentApp {
             this.currentAudioTime = this.webAudioContext.currentTime;
         }
         
-        console.log('✅ Audio playback stopped');
+        console.log(' Audio playback stopped');
     }
 
     stopAudioPlaybackImmediate() {
@@ -1398,11 +1398,11 @@ class SalesAgentApp {
             this.audioProcessingQueue = [];
         }
         
-        console.log('⚡ Emergency audio stop completed - All audio halted immediately');
+        console.log(' Emergency audio stop completed - All audio halted immediately');
     }
 
     clearAllAudioBuffers() {
-        console.log('🧹 CLEAN: Clearing all audio buffers and state');
+        console.log(' CLEAN: Clearing all audio buffers and state');
         
         // First, stop any current playback
         this.stopAudioPlayback();
@@ -1421,7 +1421,7 @@ class SalesAgentApp {
     }
 
     clearAllAudioBuffersForced() {
-        console.log('🗯️ FORCED DEEP CLEAN: Emergency clearing of ALL audio state');
+        console.log(' FORCED DEEP CLEAN: Emergency clearing of ALL audio state');
         
         // 1. IMMEDIATE emergency stop first
         this.stopAudioPlaybackImmediate();
@@ -1475,7 +1475,7 @@ class SalesAgentApp {
             }
         });
         
-        console.log('🗯️ Forced audio cleanup completed - Complete audio state reset');
+        console.log(' FORCED DEEP CLEAN: Emergency clearing of ALL audio state');
     }
 
     updateVadStatus(speechDetected, timestamp) {
@@ -1657,20 +1657,20 @@ class SalesAgentApp {
                 
                 // Ensure socket is ready before starting next call
                 if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
-                    console.log('🔗 Socket not ready, reconnecting...');
+                    console.log(' Socket not ready, reconnecting...');
                     await this.connectWebSocket();
                 }
                 
                 // Auto-start next call after session refresh
-                console.log('🔄 Session refreshed, starting next call...');
+                console.log(' Session refreshed, starting next call...');
                 setTimeout(async () => {
                     try {
                         await this.startCall();
-                        console.log('✅ Next call started automatically');
+                        console.log(' Next call started automatically');
                         // Hide the call ended modal once new call starts
                         this.hideCallEndedModal();
                     } catch (error) {
-                        console.error('❌ Next call failed:', error.message);
+                        console.error(' Next call failed:', error.message);
                         // Hide modal even if call fails
                         this.hideCallEndedModal();
                     }
@@ -1928,7 +1928,7 @@ class SalesAgentApp {
     updateVADConfig(config) {
         if (this.clientVAD && this.vadEnabled) {
             this.clientVAD.updateConfig(config);
-            console.log('🔧 Client VAD config updated:', config);
+            console.log(' Client VAD config updated:', config);
         }
         
         // Also update worklet VAD config

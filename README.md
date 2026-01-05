@@ -1,4 +1,4 @@
-# 🎙️ AI Sales Agent - Frontend
+#  AI Sales Agent - Frontend
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone)
 
@@ -6,18 +6,18 @@ Real-time AI voice conversation interface for sales automation. Built with Vanil
 
 ---
 
-## 🚀 Features
+## Features
 
-- 🎤 **Real-time Voice Conversation** - Natural speech interaction with AI
-- 🔊 **Voice Activity Detection (VAD)** - Smart audio processing with Silero VAD
-- ⚡ **WebSocket Communication** - Low-latency real-time streaming
-- 🎨 **Modern UI** - Responsive design with Tailwind CSS
-- 🔄 **Auto-Configuration** - Automatically connects to production backend
-- 📱 **Mobile-Friendly** - Works on desktop and mobile browsers
+-  **Real-time Voice Conversation** - Natural speech interaction with AI
+-  **Voice Activity Detection (VAD)** - Smart audio processing with Silero VAD
+-  **WebSocket Communication** - Low-latency real-time streaming
+-  **Modern UI** - Responsive design with Tailwind CSS
+-  **Auto-Configuration** - Automatically connects to production backend
+-  **Mobile-Friendly** - Works on desktop and mobile browsers
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Technology | Purpose |
 |-----------|---------|
@@ -30,7 +30,7 @@ Real-time AI voice conversation interface for sales automation. Built with Vanil
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 Frontend (Vercel)           Backend (Cloudflare Tunnel)
@@ -46,7 +46,7 @@ Frontend (Vercel)           Backend (Cloudflare Tunnel)
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 ### Automatic Configuration
 The app automatically detects environment:
@@ -70,9 +70,9 @@ this.wsUrl = 'wss://voiceagent.rebortai.com';
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
-### 1️⃣ Local Development
+### 1. Local Development
 ```bash
 # Clone the repository
 git clone https://github.com/YOUR_USERNAME/sales-agent-frontend.git
@@ -86,7 +86,7 @@ npx serve
 # Open http://localhost:8080
 ```
 
-### 2️⃣ Deploy to Vercel
+###  Deploy to Vercel
 
 #### Option A: One-Click Deploy
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone)
@@ -102,7 +102,7 @@ npx serve
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 sales-agent-frontend/
@@ -118,7 +118,7 @@ sales-agent-frontend/
 
 ---
 
-## 🎯 Usage
+##  Usage
 
 ### Starting a Call
 1. Click "**Start Call**" button
@@ -127,9 +127,9 @@ sales-agent-frontend/
 4. Speak naturally to the AI agent
 
 ### During Conversation
-- 🟢 **Green**: Listening to you
-- 🔵 **Blue**: AI is speaking
-- 🟡 **Yellow**: Processing
+-  **Green**: Listening to you
+-  **Blue**: AI is speaking
+-  **Yellow**: Processing
 
 ### Ending a Call
 - Click "**End Call**" button
@@ -138,12 +138,12 @@ sales-agent-frontend/
 
 ---
 
-## 🔐 Security
+##  Security
 
-- ✅ **HTTPS/WSS**: All connections encrypted
-- ✅ **CORS**: Properly configured for Vercel domain
-- ✅ **No API Keys**: All sensitive keys on backend
-- ✅ **Client-Side**: No data stored locally
+-  **HTTPS/WSS**: All connections encrypted
+-  **CORS**: Properly configured for Vercel domain
+-  **No API Keys**: All sensitive keys on backend
+-  **Client-Side**: No data stored locally
 
 ---
 
@@ -151,12 +151,12 @@ sales-agent-frontend/
 
 | Browser | Version | Status |
 |---------|---------|--------|
-| Chrome | 90+ | ✅ Fully Supported |
-| Firefox | 88+ | ✅ Fully Supported |
-| Safari | 14+ | ✅ Fully Supported |
-| Edge | 90+ | ✅ Fully Supported |
-| Mobile Chrome | Latest | ✅ Fully Supported |
-| Mobile Safari | Latest | ✅ Fully Supported |
+| Chrome | 90+ |  Fully Supported |
+| Firefox | 88+ | Fully Supported |
+| Safari | 14+ |  Fully Supported |
+| Edge | 90+ |    Fully Supported |
+| Mobile Chrome | Latest |  Fully Supported |
+| Mobile Safari | Latest |  Fully Supported |
 
 **Requirements:**
 - WebSocket support
@@ -165,7 +165,7 @@ sales-agent-frontend/
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### "Cannot connect to backend"
 ```javascript
@@ -177,7 +177,7 @@ fetch('https://voiceagent.rebortai.com/health')
 ```
 
 ### "Microphone not working"
-1. Check browser permissions (🔒 icon in address bar)
+1. Check browser permissions ( icon in address bar)
 2. Reload page and allow microphone access
 3. Try a different browser
 4. Check system microphone settings
@@ -196,7 +196,7 @@ fetch('https://voiceagent.rebortai.com/health')
 
 ---
 
-## 🔄 Updates & Deployment
+##  Updates & Deployment
 
 ### Making Changes
 ```bash
@@ -219,7 +219,7 @@ vercel --prod
 
 ---
 
-## 📊 Performance
+##  Performance
 
 - **First Load**: < 2s
 - **WebSocket Connect**: < 500ms
@@ -229,55 +229,13 @@ vercel --prod
 **Optimizations:**
 - Static files served from Vercel Edge Network
 - WebSocket connection pooling
-- Audio worklet for low-latency processing
-- Efficient VAD with Silero model
 
----
-
-## 🤝 Contributing
-
-Contributions welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
----
-
-## 🔗 Related Projects
-
-- **Backend**: [sales-agent-backend](https://github.com/YOUR_USERNAME/sales-agent-backend)
-- **Deployment Guide**: See `DEPLOYMENT_GUIDE.md` in backend repo
-
----
-
-## 📞 Support
+##  Support
 
 For issues or questions:
 1. Check browser console for errors
-2. Verify backend health endpoint
-3. Review troubleshooting section above
 4. Open an issue on GitHub
 
----
 
-## 🎉 Acknowledgments
+**Made with for AI-powered sales automation**
 
-- **Deepgram** - Speech-to-Text API
-- **ElevenLabs** - Text-to-Speech API
-- **Ollama** - Local LLM inference
-- **Silero VAD** - Voice activity detection
-- **Vercel** - Frontend hosting
-
----
-
-**Made with ❤️ for AI-powered sales automation**
-
-🌐 **Live Demo**: https://sales-agent-frontend.vercel.app

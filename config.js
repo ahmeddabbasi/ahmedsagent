@@ -63,7 +63,7 @@ class Config {
             });
             
             if (response.ok) {
-                console.log('✅ Backend connection verified');
+                console.log('Backend connection verified');
                 this.isConfigured = true;
                 
                 // Cache the working URL
@@ -71,11 +71,11 @@ class Config {
                 
                 return true;
             } else {
-                console.error('❌ Backend responded with error:', response.status);
+                console.error('Backend responded with error:', response.status);
                 return false;
             }
         } catch (error) {
-            console.error('❌ Failed to connect to backend:', error);
+            console.error('Failed to connect to backend:', error);
             return false;
         }
     }
@@ -97,10 +97,10 @@ class Config {
             // Test the new URL
             const isWorking = await this.verifyConnection();
             if (isWorking) {
-                console.log('✅ New backend URL is working');
+                console.log('New backend URL is working');
                 return true;
             } else {
-                console.log('❌ New backend URL is not working');
+                console.log('New backend URL is not working');
                 return false;
             }
         }

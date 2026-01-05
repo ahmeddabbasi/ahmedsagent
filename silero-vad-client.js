@@ -38,12 +38,12 @@ class SileroVADClient {
             onVADUpdate: null
         };
 
-        console.log('🎯 Silero VAD Client created with options:', this.options);
+        console.log(' Silero VAD Client created with options:', this.options);
     }
 
     async initialize() {
         try {
-            console.log('🤖 Initializing Silero VAD...');
+            console.log(' Initializing Silero VAD...');
 
             // Check if ONNX Runtime is available
             if (typeof ort === 'undefined') {
@@ -51,15 +51,15 @@ class SileroVADClient {
             }
 
             // Load the Silero VAD model
-            console.log('📥 Loading Silero VAD model from CDN...');
+            console.log(' Loading Silero VAD model from CDN...');
             this.model = await ort.InferenceSession.create(this.options.modelURL, {
                 executionProviders: ['wasm'],
                 graphOptimizationLevel: 'all'
             });
 
-            console.log('✅ Silero VAD model loaded successfully');
-            console.log('📊 Model inputs:', this.model.inputNames);
-            console.log('📊 Model outputs:', this.model.outputNames);
+            console.log(' Silero VAD model loaded successfully');
+            console.log(' Model inputs:', this.model.inputNames);
+            console.log(' Model outputs:', this.model.outputNames);
 
             // Initialize RNN states
             this.resetStates();
@@ -68,10 +68,10 @@ class SileroVADClient {
             await this.testModel();
 
             this.isInitialized = true;
-            console.log('🎉 Silero VAD initialized successfully');
+            console.log(' Silero VAD initialized successfully');
 
         } catch (error) {
-            console.error('❌ Failed to initialize Silero VAD:', error);
+            console.error(' Failed to initialize Silero VAD:', error);
             this.isInitialized = false;
             throw error;
         }
@@ -84,7 +84,7 @@ class SileroVADClient {
         // Silero VAD uses LSTM with hidden and cell states of shape [2, 1, 64]
         this.h = new Float32Array(2 * 1 * 64).fill(0);
         this.c = new Float32Array(2 * 1 * 64).fill(0);
-        console.log('🔄 Reset Silero VAD RNN states');
+        console.log('Reset Silero VAD RNN states');
     }
 
     /**
@@ -92,7 +92,7 @@ class SileroVADClient {
      */
     async testModel() {
         try {
-            console.log('🧪 Testing Silero VAD model...');
+            console.log('Testing Silero VAD model...');
 
             // Create test input (1536 samples of silence)
             const testAudio = new Float32Array(this.options.frameSamples).fill(0);
@@ -109,13 +109,13 @@ class SileroVADClient {
 
             const results = await this.model.run(inputs);
 
-            console.log('✅ Silero VAD model test successful');
-            console.log('📊 Output keys:', Object.keys(results));
-            console.log('📊 Speech probability:', results.output.data[0]);
+            console.log('Silero VAD model test successful');
+            console.log('Output keys:', Object.keys(results));
+            console.log('Speech probability:', results.output.data[0]);
 
             return true;
         } catch (error) {
-            console.error('❌ Silero VAD model test failed:', error);
+            console.error('Silero VAD model test failed:', error);
             throw error;
         }
     }
@@ -125,7 +125,7 @@ class SileroVADClient {
      */
     async processAudio(audioChunk) {
         if (!this.isInitialized) {
-            console.warn('⚠️ Silero VAD not initialized');
+            console.warn('Silero VAD not initialized');
             return { speechProb: 0, isSpeaking: false };
         }
 
@@ -149,7 +149,7 @@ class SileroVADClient {
             return lastResult;
 
         } catch (error) {
-            console.error('❌ Error processing audio with Silero VAD:', error);
+            console.error('Error processing audio with Silero VAD:', error);
 
             // Fallback to simple energy-based VAD
             return this.energyBasedVAD(audioChunk);
@@ -187,7 +187,7 @@ class SileroVADClient {
             return this.updateVADState(speechProb);
 
         } catch (error) {
-            console.error('❌ Frame processing error:', error);
+            console.error('Frame processing error:', error);
             return { speechProb: this.speechProb, isSpeaking: this.isSpeaking };
         }
     }
@@ -206,7 +206,7 @@ class SileroVADClient {
         const speechProb = Math.min(1, Math.max(0, (energy - 0.01) * 10));
         const isSpeaking = speechProb > this.options.threshold;
 
-        console.log(`🔄 Fallback VAD: energy=${energy.toFixed(4)}, prob=${speechProb.toFixed(3)}`);
+    console.log(`Fallback VAD: energy=${energy.toFixed(4)}, prob=${speechProb.toFixed(3)}`);
         return { speechProb: speechProb, isSpeaking: isSpeaking };
     }
 
@@ -321,9 +321,9 @@ class SileroVADClient {
         
         if (force) {
             this.resetStates();
-            console.log('🔄 Silero VAD full reset (including RNN states)');
+            console.log('Silero VAD full reset (including RNN states)');
         } else {
-            console.log('🔄 Silero VAD soft reset (keeping RNN states)');
+            console.log('Silero VAD soft reset (keeping RNN states)');
         }
     }
 
@@ -337,7 +337,7 @@ class SileroVADClient {
         }
         this.isInitialized = false;
         this.reset();
-        console.log('🗑️ Silero VAD destroyed');
+    console.log('Silero VAD destroyed');
     }
 }
 
